@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>迁移卫士 · 变更评审</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="echarts.min.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <svg
+          width="32"
+          height="36"
+          viewBox="0 0 32 36"
+          fill="none"
+          stroke="#61e3c0"
+          stroke-width="2"
+        >
+          <path d="M16 2 30 7v10q0 10-14 17Q2 27 2 17V7Z" />
+          <ellipse cx="16" cy="12" rx="7" ry="3" />
+          <path d="M9 12v9c0 4 14 4 14 0v-9M9 16c0 4 14 4 14 0" /></svg
+        ><strong>迁移卫士</strong><span class="sub">数据库变更评审</span
+        ><span id="user"></span>
+        <form action="/logout" method="post">
+          <input type="hidden" name="_csrf" /><button>退出</button>
+        </form>
+      </nav>
+    </header>
+    <main>
+      <div class="line">
+        <div>
+          <small>DATABASE MIGRATION GUARD</small>
+          <h1>变更工作台</h1>
+        </div>
+        <button id="refresh">↻　刷新记录</button>
+      </div>
+      <div class="layout">
+        <section id="editor">
+          <h2>新建变更 <button id="example">载入示例</button></h2>
+          <form id="submission">
+            <label
+              >变更名称<input
+                name="title"
+                maxlength="100"
+                required
+                placeholder="简述本次修改"
+            /></label>
+            <label
+              >变更脚本 <b>up.sql</b
+              ><textarea name="up" required spellcheck="false"></textarea>
+            </label>
+            <label
+              >样本校验 <b>seed.sql</b
+              ><textarea name="seed" spellcheck="false"></textarea>
+            </label>
+            <label
+              >回滚脚本 <b>down.sql</b
+              ><textarea name="down" spellcheck="false"></textarea>
+            </label>
+            <details>
+              <summary>查看沙盒基线与语法范围</summary>
+              accounts(id BIGINT 主键, email VARCHAR(100) 唯一)，含 id 为 1
+              的记录。支持建表、增删列、建删索引。样本支持单行 INSERT 和 SELECT
+              COUNT(*)，计数须大于零。
+            </details>
+            <button class="primary">运行预检与回滚演练　→</button>
+          </form>
+        </section>
+        <div class="right">
+          <section class="charts">
+            <div>
+              <h2>风险分布</h2>
+              <div id="risks"></div>
+            </div>
+            <div>
+              <h2>演练耗时 <b>ms</b></h2>
+              <div id="speed"></div>
+            </div>
+          </section>
+          <section>
+            <h2>评审记录 <b id="count"></b></h2>
+            <div id="history"></div>
+          </section>
+        </div>
+      </div>
+      <p id="notice" role="alert"></p>
+      <dialog>
+        <button id="close">关闭</button>
+        <div id="content"></div>
+        <div id="actions"></div>
+      </dialog>
+    </main>
+  </body>
+</html>

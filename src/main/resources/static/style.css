@@ -1,0 +1,286 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f1f5f9;
+  color: #162e43;
+  font:
+    14px/1.6 "Microsoft YaHei",
+    sans-serif;
+}
+header {
+  background: #102a40;
+  color: white;
+}
+nav,
+main {
+  width: min(1200px, 92%);
+  margin: auto;
+}
+nav,
+.line,
+h2,
+.entry,
+#actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+nav {
+  height: 70px;
+}
+strong {
+  font-size: 20px;
+  letter-spacing: 2px;
+}
+.sub {
+  color: #bfd1dd;
+  border-left: 1px solid #476071;
+  padding-left: 20px;
+}
+#user {
+  margin-left: auto;
+  color: #9ce6d7;
+}
+button,
+a {
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  color: #087e73;
+  background: white;
+  padding: 7px 14px;
+  border: 1px solid #d2e1e8;
+  border-radius: 7px;
+  cursor: pointer;
+}
+button:hover,
+a:hover {
+  background: #def6ef;
+}
+nav button {
+  background: transparent;
+  color: #cddce7;
+  border-color: #456075;
+  padding: 4px 10px;
+}
+.line {
+  justify-content: space-between;
+  margin: 28px 0 20px;
+}
+small {
+  font: bold 11px Arial;
+  letter-spacing: 2px;
+  color: #15796f;
+}
+h1 {
+  font-size: 28px;
+  margin: 0;
+}
+.layout {
+  display: grid;
+  grid-template-columns: 39% 1fr;
+  gap: 22px;
+  align-items: start;
+}
+section,
+dialog {
+  background: white;
+  border: 1px solid #dce6ec;
+  border-radius: 14px;
+  padding: 22px 24px;
+  box-shadow: 0 4px 12px #172f4406;
+  min-width: 0;
+}
+h2 {
+  margin: 0 0 14px;
+  font-size: 18px;
+}
+h2 button,
+#close {
+  font-size: 13px;
+  margin-left: auto;
+}
+label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 13px;
+}
+b {
+  font:
+    12px Consolas,
+    monospace;
+  color: #587186;
+  background: #eef3f7;
+  border-radius: 4px;
+  padding: 3px 6px;
+  margin-left: 4px;
+}
+input,
+textarea,
+pre {
+  display: block;
+  margin-top: 6px;
+  width: 100%;
+  font:
+    14px/1.55 Consolas,
+    monospace;
+  padding: 10px 12px;
+  border-radius: 7px;
+  border: 1px solid #d6e1e9;
+  background: #f7fafc;
+  color: #1c435a;
+  resize: vertical;
+  outline-color: #159782;
+}
+textarea {
+  height: 84px;
+}
+textarea[name="seed"] {
+  height: 108px;
+}
+details {
+  color: #597183;
+  font-size: 13px;
+  margin: 14px 0;
+}
+summary {
+  cursor: pointer;
+}
+.primary {
+  width: 100%;
+  background: #087d70;
+  color: white;
+  padding: 12px;
+  border: none;
+}
+.primary:hover {
+  background: #066256;
+}
+.right {
+  min-width: 0;
+}
+.charts {
+  display: grid;
+  grid-template-columns: 44% 56%;
+  margin-bottom: 20px;
+}
+.charts > div {
+  min-width: 0;
+}
+.charts > div + div {
+  border-left: 1px solid #e7edf1;
+  padding-left: 20px;
+}
+#risks,
+#speed {
+  height: 155px;
+}
+.entry {
+  width: 100%;
+  border: 0;
+  border-radius: 0;
+  border-top: 1px solid #edf1f4;
+  padding: 11px 0;
+  text-align: left;
+  color: inherit;
+}
+.entry div {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.entry span {
+  display: block;
+  color: #73879b;
+  font: 12px/1.7 Arial;
+}
+.entry em {
+  font: 600 12px sans-serif;
+  padding: 5px 9px;
+  border-radius: 6px;
+  background: #dff7ef;
+  color: #00735f;
+}
+.entry .FAILED,
+.entry .REJECTED {
+  background: #ffebec;
+  color: #b63e4c;
+}
+.entry .PENDING {
+  background: #fff2d9;
+  color: #955708;
+}
+#history {
+  max-height: 405px;
+  overflow: auto;
+}
+dialog {
+  width: min(92%, 680px);
+  color: inherit;
+  overflow-wrap: anywhere;
+}
+dialog::backdrop {
+  background: #102a4080;
+}
+pre {
+  white-space: pre-wrap;
+}
+#close {
+  float: right;
+}
+#notice {
+  color: #a63c40;
+}
+#actions {
+  flex-wrap: wrap;
+}
+@media (max-width: 860px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+  .sub {
+    display: none;
+  }
+  nav {
+    gap: 7px;
+  }
+  strong {
+    font-size: 16px;
+  }
+  #user {
+    font-size: 12px;
+  }
+  section {
+    padding: 16px;
+  }
+  .line {
+    margin: 18px 0;
+  }
+  h1 {
+    font-size: 24px;
+  }
+  small {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+  .charts {
+    grid-template-columns: 1fr;
+  }
+  .charts > div + div {
+    border: 0;
+    padding: 16px 0 0;
+  }
+  .entry {
+    gap: 6px;
+  }
+  .entry b {
+    display: none;
+  }
+  textarea {
+    font-size: 13px;
+  }
+}
